@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dish Antenna Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Dish Antenna Control</h1>
+    <p class="subtitle">Move your antenna from anywhere</p>
+
+    <section class="card telemetry">
+      <div>
+        <span class="label">Current Angle</span>
+        <strong id="currentAngleVal">--°</strong>
+      </div>
+      <div>
+        <span class="label">Target Angle</span>
+        <strong id="targetAngleVal">--°</strong>
+      </div>
+      <div>
+        <span class="label">Mode & Status</span>
+        <strong id="modeStatusVal">-- / --</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pick an Angle (0° to 360°)</h2>
+      <div class="row">
+        <input type="range" id="angleSlider" min="0" max="360" value="0" />
+        <input type="number" id="angleInput" min="0" max="360" value="0" />
+      </div>
+      <button id="setAngleBtn" class="btn primary">Send Target Angle</button>
+    </section>
+
+    <section class="card">
+      <h2>Manual Move</h2>
+      <div class="row">
+        <button id="autoModeBtn" class="btn">AUTO Mode</button>
+        <button id="manualModeBtn" class="btn">MANUAL Mode</button>
+      </div>
+      <div class="row">
+        <button id="ccwBtn" class="btn">⟲ Left (CCW)</button>
+        <button id="stopBtn" class="btn danger">■ Stop</button>
+        <button id="cwBtn" class="btn">⟳ Right (CW)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Wi-Fi Scan (Coming Next)</h2>
+      <button id="scanWifiBtn" class="btn secondary">Scan Wi-Fi</button>
+      <p id="selectedWifiText" class="hint">Selected Wi-Fi: None</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
